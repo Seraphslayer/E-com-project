@@ -14,6 +14,7 @@ import { quotesRouter } from "./routes/quotes";
 import { reviewsRouter } from "./routes/reviews";
 import { postsRouter } from "./routes/posts";
 import { statsRouter } from "./routes/stats";
+import { paymentsRouter } from "./routes/payments";
 
 export function createApp() {
   const app = express();
@@ -52,6 +53,7 @@ export function createApp() {
   app.use("/api/products", productsRouter);
   app.use("/api/media", mediaRouter);
   app.use("/api/orders", ordersRouter);
+  app.use("/api/payments", paymentsRouter);
   app.use("/api/quotes", quotesRouter);
   app.use("/api/reviews", reviewsRouter);
   app.use("/api/posts", postsRouter);
