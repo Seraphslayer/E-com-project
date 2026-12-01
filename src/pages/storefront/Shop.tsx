@@ -19,6 +19,7 @@ import { useCart } from "../../store/cartStore";
 import ReviewsPanel from "../../components/ReviewsPanel";
 import { megaCategoryTiles } from "../../components/MegaMenu";
 import { company, categories, majorClients, brandsByGroup, formatPHP } from "../../data/companyInfo";
+import { clientLogos } from "../../data/clientLogos";
 
 const categoryNames = ["All", ...categories.map((c) => c.name)];
 const sortOptions = [
@@ -498,14 +499,24 @@ export default function Shop() {
             Trusted by Local Governments & Businesses
           </h2>
           <p className="text-[#6B6B6B] text-sm leading-relaxed mb-8 max-w-2xl">{company.vision}</p>
-          <div className="flex flex-wrap gap-2 mb-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-12">
             {majorClients.map((client) => (
-              <span
+              <div
                 key={client}
-                className="font-mono text-[11px] text-[#0D0D0D] border border-[#E2E2E2] px-3 py-1.5 tracking-wide"
+                className="flex flex-col items-center justify-start gap-3 border border-[#E2E2E2] bg-white px-3 py-4 text-center"
               >
-                {client}
-              </span>
+                {clientLogos[client] && (
+                  <img
+                    src={clientLogos[client]}
+                    alt={`${client} seal`}
+                    loading="lazy"
+                    className="h-16 w-24 object-contain"
+                  />
+                )}
+                <span className="font-mono text-[11px] text-[#0D0D0D] tracking-wide leading-snug">
+                  {client}
+                </span>
+              </div>
             ))}
           </div>
 
